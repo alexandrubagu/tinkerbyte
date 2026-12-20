@@ -1,0 +1,135 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>This page does not exist. — Tinkerbyte Technologies</title>
+  <meta name="robots" content="noindex">
+  <!-- Styles are inlined: this page is served for missing URLs at any depth,
+       so relative asset paths cannot be trusted here. -->
+  <style>
+    :root {
+      color-scheme: light dark;
+      --bg: #f6f4ef;
+      --ink: #15171c;
+      --muted: #5b6170;
+      --accent: #b93e16;
+      --on-accent: #ffffff;
+    }
+
+    @media (prefers-color-scheme: dark) {
+      :root {
+        --bg: #0f1114;
+        --ink: #ece9e2;
+        --muted: #9ba1ad;
+        --accent: #ff7a45;
+        --on-accent: #15171c;
+      }
+    }
+
+    body {
+      display: grid;
+      place-items: center;
+      min-height: 100vh;
+      min-height: 100dvh;
+      margin: 0;
+      padding: 2rem;
+      box-sizing: border-box;
+      background: var(--bg);
+      color: var(--ink);
+      font-family: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+      line-height: 1.6;
+    }
+
+    main {
+      max-width: 32rem;
+    }
+
+    .code {
+      font-family: ui-monospace, "SF Mono", SFMono-Regular, Menlo, Consolas, "Liberation Mono", monospace;
+      font-size: 0.8rem;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--muted);
+    }
+
+    h1 {
+      margin: 1rem 0 0;
+      font-size: clamp(2.2rem, 7vw, 3.4rem);
+      font-weight: 650;
+      line-height: 1.05;
+      letter-spacing: -0.035em;
+    }
+
+    p {
+      margin: 1rem 0 0;
+      color: var(--muted);
+    }
+
+    a.btn {
+      display: inline-block;
+      margin-top: 2rem;
+      padding: 0.75rem 1.35rem;
+      border-radius: 999px;
+      background: var(--accent);
+      color: var(--on-accent);
+      font-weight: 600;
+      text-decoration: none;
+    }
+
+    a.btn:focus-visible {
+      outline: 2px solid var(--accent);
+      outline-offset: 3px;
+    }
+  </style>
+</head>
+<body>
+  <main>
+    <p class="code">Error 0x194 · 404</p>
+    <h1 id="title">This page does not exist.</h1>
+    <p id="text">The address may be mistyped, or the page may have moved. The homepage has everything about Tinkerbyte Technologies.</p>
+    <a class="btn" id="home" href="/">Go to the homepage</a>
+  </main>
+  <script>
+    // Show this page in the language of the folder the visitor was in (/ro/, /de/, ...).
+    (function () {
+      var texts = {
+        "ro": {
+          "title": "Această pagină nu există.",
+          "text": "Adresa poate fi scrisă greșit sau pagina a fost mutată. Pe pagina principală găsiți totul despre Tinkerbyte Technologies.",
+          "button": "Înapoi la pagina principală"
+        },
+        "de": {
+          "title": "Diese Seite gibt es nicht.",
+          "text": "Vielleicht ist die Adresse falsch geschrieben oder die Seite wurde verschoben. Auf der Startseite finden Sie alles über Tinkerbyte Technologies.",
+          "button": "Zur Startseite"
+        },
+        "es": {
+          "title": "Esta página no existe.",
+          "text": "Puede que la dirección esté mal escrita o que la página se haya movido. En la página de inicio encontrará todo sobre Tinkerbyte Technologies.",
+          "button": "Ir a la página de inicio"
+        },
+        "it": {
+          "title": "Questa pagina non esiste.",
+          "text": "L’indirizzo potrebbe essere errato oppure la pagina è stata spostata. Nella home page trovate tutto su Tinkerbyte Technologies.",
+          "button": "Vai alla home page"
+        }
+      };
+      var parts = location.pathname.split("/").filter(Boolean);
+      var base = "/";
+      // On the default github.io address the site lives under /<repository>/.
+      if (/\.github\.io$/.test(location.hostname) && parts.length) base = "/" + parts.shift() + "/";
+      var lang = Object.prototype.hasOwnProperty.call(texts, parts[0]) ? parts[0] : null;
+      var home = document.getElementById("home");
+      home.href = base + (lang ? lang + "/index.html" : "");
+      if (!lang) return;
+      var t = texts[lang];
+      document.documentElement.lang = lang;
+      document.title = t.title + " — Tinkerbyte Technologies";
+      document.getElementById("title").textContent = t.title;
+      document.getElementById("text").textContent = t.text;
+      home.textContent = t.button;
+    })();
+  </script>
+</body>
+</html>
