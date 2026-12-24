@@ -8,7 +8,7 @@ Company website of TINKERBYTE TECHNOLOGIES S.R.L. Static HTML and CSS, hosted on
 | --- | --- |
 | `index.html` | Homepage, English (default) |
 | `en/`, `ro/`, `de/`, `es/`, `it/` | `index.html` (homepage) and `privacy.html` (privacy policy) in each language |
-| `en/ropi-privacy.html`, `ro/ropi-privacy.html` | Privacy policy of the Android game Ropi. Google Play links here, so the addresses must not change |
+| `<language>/ropi-privacy.html` | Privacy policy of the Android game Ropi, in the five languages above and in `fr/` and `pl/`, which have no other pages. Google Play links here, so the addresses must not change |
 | `404.html` | Not-found page |
 | `assets/` | Stylesheet, language-menu script, flags, icons, social preview image |
 | `CNAME` | Custom domain used by GitHub Pages |
